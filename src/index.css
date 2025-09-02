@@ -1,0 +1,153 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* OG Scholar Brand Colors */
+    --og-navy: 210 85% 15%; /* Deep blue #0A2540 */
+    --og-mint: 149 76% 64%; /* Neon green #4ADE80 */
+    
+    --background: 0 0% 100%;
+    --foreground: 210 85% 15%;
+    --card: 0 0% 100%;
+    --card-foreground: 210 85% 15%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 210 85% 15%;
+    --primary: 210 85% 15%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 210 20% 95%;
+    --secondary-foreground: 210 85% 15%;
+    --muted: 210 20% 95%;
+    --muted-foreground: 210 40% 46%;
+    --accent: 149 76% 64%;
+    --accent-foreground: 210 85% 15%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 210 20% 90%;
+    --input: 210 20% 90%;
+    --ring: 210 85% 15%;
+    
+    /* OG Scholar Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(var(--og-navy)), hsl(var(--primary)));
+    --gradient-accent: linear-gradient(135deg, hsl(var(--accent)), hsl(var(--og-mint)));
+    --gradient-hero: linear-gradient(180deg, hsl(var(--background)), hsl(var(--secondary)/50%));
+    
+    /* Shadows */
+    --shadow-elegant: 0 10px 30px -10px hsl(var(--primary) / 0.2);
+    --shadow-glow: 0 0 40px hsl(var(--accent) / 0.3);
+
+    --radius: 0.75rem;
+
+    /* Sidebar matching theme */
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 210 85% 15%;
+    --sidebar-primary: 210 85% 15%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 210 20% 95%;
+    --sidebar-accent-foreground: 210 85% 15%;
+    --sidebar-border: 210 20% 90%;
+    --sidebar-ring: 210 85% 15%;
+  }
+
+  .dark {
+    --background: 210 85% 8%;
+    --foreground: 0 0% 98%;
+    --card: 210 85% 10%;
+    --card-foreground: 0 0% 98%;
+    --popover: 210 85% 10%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 149 76% 64%;
+    --primary-foreground: 210 85% 15%;
+    --secondary: 210 85% 12%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 210 85% 12%;
+    --muted-foreground: 210 40% 64%;
+    --accent: 149 76% 64%;
+    --accent-foreground: 210 85% 15%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 210 85% 12%;
+    --input: 210 85% 12%;
+    --ring: 149 76% 64%;
+    --sidebar-background: 210 85% 8%;
+    --sidebar-foreground: 0 0% 98%;
+    --sidebar-primary: 149 76% 64%;
+    --sidebar-primary-foreground: 210 85% 15%;
+    --sidebar-accent: 210 85% 12%;
+    --sidebar-accent-foreground: 0 0% 98%;
+    --sidebar-border: 210 85% 12%;
+    --sidebar-ring: 149 76% 64%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-inter;
+    font-family: 'Inter', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Space Grotesk', sans-serif;
+  }
+}
+
+@layer components {
+  .glow-border {
+    box-shadow: 0 0 0 1px hsl(var(--glow-border) / 0.5), var(--shadow-glow);
+  }
+
+  .glow-text {
+    text-shadow: 0 0 10px hsl(var(--neon-green) / 0.5);
+  }
+
+  .hover-glow {
+    transition: all 0.3s ease;
+  }
+
+  .hover-glow:hover {
+    box-shadow: var(--shadow-glow);
+    transform: translateY(-2px);
+  }
+
+  .gradient-text {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .surface-gradient {
+    background: var(--gradient-surface);
+  }
+
+  .pipeline-step {
+    @apply relative flex items-center justify-center p-4 rounded-full border-2 border-muted;
+    transition: all 0.5s ease;
+  }
+
+  .pipeline-step.active {
+    @apply border-primary glow-border;
+    background: hsl(var(--primary) / 0.1);
+  }
+
+  .pipeline-step.completed {
+    @apply border-primary bg-primary text-primary-foreground;
+    box-shadow: var(--shadow-glow);
+  }
+
+  .knowledge-card {
+    @apply p-6 rounded-xl surface-gradient border border-border hover-glow;
+    backdrop-filter: blur(10px);
+  }
+}

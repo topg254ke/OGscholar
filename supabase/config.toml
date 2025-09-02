@@ -1,0 +1,13 @@
+project_id = "hvwpgqgruihjymssimoa"
+
+[functions.process-paper]
+verify_jwt = false
+
+[functions.og-compute]
+verify_jwt = false
+
+[functions.og-storage]
+verify_jwt = false
+
+[functions.mint-nft]
+verify_jwt = false
